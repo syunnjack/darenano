@@ -1146,7 +1146,7 @@ function renderPage(person, { profile, sources, related, indexable, fanzaWorks, 
     <script type="application/ld+json">${jsonLd(personSchema)}</script>
     <script type="application/ld+json">${jsonLd(breadcrumbSchema)}</script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');document.addEventListener('click',function(event){var link=event.target.closest('a[rel~="sponsored"]');if(!link||typeof window.gtag!=='function')return;var domain='';try{domain=new URL(link.href).hostname;}catch(_){}window.gtag('event','affiliate_click',{transport_type:'beacon',link_domain:domain,link_text:(link.innerText||'').trim().slice(0,100),page_path:location.pathname});},true);</script>
     <link rel="stylesheet" href="/actress/page.css" />
     <script defer src="/assets/ugc.js"></script>
   </head>
@@ -2059,7 +2059,7 @@ function shell({ title, description, canonical, crumbs, body, noindex = false, h
     ${noindex ? '<meta name="robots" content="noindex,follow" />' : ''}
     <link rel="canonical" href="${canonical}" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');</script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');document.addEventListener('click',function(event){var link=event.target.closest('a[rel~="sponsored"]');if(!link||typeof window.gtag!=='function')return;var domain='';try{domain=new URL(link.href).hostname;}catch(_){}window.gtag('event','affiliate_click',{transport_type:'beacon',link_domain:domain,link_text:(link.innerText||'').trim().slice(0,100),page_path:location.pathname});},true);</script>
     <link rel="stylesheet" href="/actress/page.css" />
   </head>
   <body>
